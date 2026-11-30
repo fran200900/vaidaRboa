@@ -2,15 +2,24 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <title>Vai Dar Boa- bônus todos os dias</title>
+  <title>Vai Dar Boa - bônus todos os dias</title>
 
   <meta name="description" content="Conheça a Vai Dar Boa. Acesse nossa plataforma de apostas esportivas e jogos online.">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://vaidarboa.vip/">
   <link rel="alternate" hreflang="pt-BR" href="https://vaidarboa.vip/">
+
+  <!-- PWA / Aplicativo -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#25D366">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vai Dar Boa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 
   <!-- Redes sociais -->
   <meta property="og:title" content="Vai Dar Boa - Apostas Online">
@@ -20,8 +29,7 @@
   <meta property="og:image" content="https://vaidarboa.vip/favicon.png">
 
   <!-- Favicon -->
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="icon" href="/favicon.png" type="image/png">
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,11 +49,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-MREJ9TL12B');
-  </script>
-
-  <!-- Google Ads -->
-  <script>
-    gtag('config', 'AW-17884379098');
+    gtag('config', 'AW-17884379098'); // Google Ads
   </script>
 
   <style>
@@ -97,9 +101,7 @@
     }
 
     @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     .iframe-placeholder.hidden {
@@ -147,6 +149,69 @@
       font-size: 24px;
     }
 
+    /* Botão Baixar App */
+    .btn-install {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      background: #fff;
+      color: #1a1a1a;
+      border: 0;
+      border-radius: 50px;
+      font-family: 'Roboto', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-install:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-install.show {
+      display: flex;
+    }
+
+    /* Aviso iPhone */
+    .ios-tip {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 1000;
+      display: none;
+      background: #fff;
+      color: #1a1a1a;
+      padding: 14px 40px 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .ios-tip.show {
+      display: block;
+    }
+
+    .ios-tip button {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: 0;
+      background: none;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: #555;
+    }
+
     @media (max-width: 600px) {
       .fab-container {
         bottom: 15px;
@@ -154,6 +219,13 @@
       }
 
       .fab-main {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .btn-install {
+        bottom: 15px;
+        left: 15px;
         padding: 12px 16px;
         font-size: 14px;
       }
@@ -177,12 +249,25 @@
         fetchpriority="high"
         referrerpolicy="no-referrer-when-downgrade"
         allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-clipboard-read allow-clipboard-write"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
         title="Plataforma Vai Dar Boa">
       </iframe>
 
     </div>
   </main>
+
+  <!-- Baixar app -->
+  <button id="btn-install" class="btn-install" type="button" aria-label="Baixar aplicativo">
+    <i class="fa-solid fa-download"></i>
+    <span>Baixar app</span>
+  </button>
+
+  <!-- Instruções iPhone -->
+  <div id="ios-tip" class="ios-tip" role="dialog" aria-label="Como instalar no iPhone">
+    <button id="ios-close" type="button" aria-label="Fechar">&times;</button>
+    Para instalar: toque em <strong>Compartilhar</strong> (ícone <i class="fa-solid fa-arrow-up-from-bracket"></i>)
+    e depois em <strong>"Adicionar à Tela de Início"</strong>.
+  </div>
 
   <!-- WhatsApp -->
   <div class="fab-container">
@@ -200,6 +285,7 @@
   </div>
 
   <script>
+    // ===== Carregamento do iframe =====
     const iframe = document.getElementById('main-iframe');
     const placeholder = document.getElementById('placeholder');
 
@@ -216,8 +302,57 @@
         placeholder.classList.add('hidden');
       }
     }, 8000);
+
+    // ===== PWA: Service Worker =====
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+
+    // ===== PWA: Botão "Baixar app" =====
+    const btnInstall = document.getElementById('btn-install');
+    const iosTip = document.getElementById('ios-tip');
+    const jaInstalado =
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    let promptInstalacao = null;
+
+    // Android / Chrome / Edge
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      promptInstalacao = e;
+      if (!jaInstalado) btnInstall.classList.add('show');
+    });
+
+    btnInstall.addEventListener('click', async () => {
+      if (promptInstalacao) {
+        promptInstalacao.prompt();
+        const escolha = await promptInstalacao.userChoice;
+        if (escolha.outcome === 'accepted') {
+          gtag('event', 'pwa_install_accepted');
+        }
+        promptInstalacao = null;
+        btnInstall.classList.remove('show');
+      } else if (isIOS) {
+        iosTip.classList.add('show');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      btnInstall.classList.remove('show');
+      gtag('event', 'pwa_installed');
+    });
+
+    // iPhone (Safari não tem prompt automático)
+    if (isIOS && !jaInstalado) {
+      btnInstall.classList.add('show');
+    }
+
+    document.getElementById('ios-close').addEventListener('click', () => {
+      iosTip.classList.remove('show');
+    });
   </script>
 
 </body>
 </html>
-```
